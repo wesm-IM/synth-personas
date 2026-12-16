@@ -1,6 +1,6 @@
 # synth-personas
 
-synth-personas sends your pitch, doc or landing page to a panel of simulated people, one LLM call per persona, and collects their scores and objections into a single report. The bundled library has 163 personas in 9 categories. Most are specific public figures (Elon Musk, Sam Altman, Marc Andreessen, Naval Ravikant, Kara Swisher, Lex Fridman, Demis Hassabis, Tyler Cowen and about 150 more), each written up from their own 2024-2026 blog posts, podcasts, talks and interviews so the model argues from that person's actual positions instead of a generic "VC" voice.
+synth-personas sends your pitch, doc or landing page to a panel of simulated people, one LLM call per persona, and collects their scores and objections into a single report. The bundled library has 173 personas in 10 categories. Most are specific public figures (Elon Musk, Sam Altman, Marc Andreessen, Naval Ravikant, Kara Swisher, Lex Fridman, Demis Hassabis, Tyler Cowen and about 150 more), each written up from their own 2024-2026 blog posts, podcasts, talks and interviews so the model argues from that person's actual positions instead of a generic "VC" voice.
 
 It is a model doing impressions. Treat what comes back as a list of objections to check, not as a forecast of what those people would say.
 
@@ -42,7 +42,7 @@ That runs three personas and writes `runs/<timestamp>-moonshot-2026/report.md`. 
 
 To try your own pitch, copy `evaluations/moonshot.yaml`, point `artifact.path` at your markdown file and rewrite the rubric. `evaluations/pitch-panel.yaml` is a second example that sends a pitch to every category except `dev_audience`.
 
-Without a clone, the npm package carries the CLI, all 163 personas and the skills:
+Without a clone, the npm package carries the CLI, all 173 personas and the skills:
 
 ```bash
 npm install -g @sociosim/synth-personas-cli
@@ -65,6 +65,7 @@ synth-personas list-personas | head
 | `scientists` | 12 | Demis Hassabis, Geoffrey Hinton, Yann LeCun, Fei-Fei Li, Andrej Karpathy, Jeff Dean, Stephen Wolfram, George Church |
 | `public_intellectuals` | 7 | Tyler Cowen, Ezra Klein, Sam Harris, Bari Weiss, Balaji Srinivasan, Eliezer Yudkowsky |
 | `dev_audience` | 10 | HN skeptic, indie hacker, ML research engineer, Claude Code daily driver, enterprise evaluator, LocalLLaMA power user |
+| `web_panel` | 10 | Agency frontend lead, accessibility auditor, conversion designer, local SEO specialist, brand designer, QA breaker, one-thumb phone visitor, skeptical business owner, app UX lead, busy first-time customer |
 
 Two kinds of entry break the "real person" rule. The ten `dev_audience` personas are composites, because developers don't have one spokesperson, and the landing-page tools use them by default. Three media entries (The Verge, WIRED, The Information) are publications whose house voice is better known than any byline.
 
@@ -166,11 +167,25 @@ The result is `runs/<timestamp>-landing-critic/critic.md`, with `critic.json` ne
 
 With ten personas, a change of less than about 5 points on the 1-100 scale usually shows up as no change. Change one thing per iteration if you want to know which edit did it.
 
+## Web stress test (websites and apps)
+
+A second standard, `evaluations/web-stress-test.yaml`, scores any website or app screen, not only developer-tool pages, with the 10 `web_panel` personas (frontend lead, accessibility auditor, conversion designer, local SEO specialist, brand designer, QA breaker, one-thumb phone visitor, skeptical business owner, app UX lead, busy first-time customer). Nine items on 1-100 with anchors at 30/60/90: first-glance clarity, visual hierarchy, next-step clarity, trust and proof, brand distinctiveness, mobile fit, copy specificity, friction and flow, craft and defects. Each persona also lists defects and writes its top fix as a paste-ready prompt.
+
+Paid, two-judge version:
+
+```bash
+synth-personas landing-critic evaluations/captures/site-v1 \
+  --standard evaluations/web-stress-test.yaml --personas web_panel \
+  --url https://example.com/ --title "Site v1"
+```
+
+Free version: the `skills/web-stress-test` skill has Claude play the panel itself inside a normal chat, with a small script (`scripts/score_panel.py`) for the scoreboard and round-to-round changes. No API key, less precise; changes under about 8 points count as noise.
+
 ## Cold viewer
 
 `mode: cold_viewer` drops the rubric and the expert framing. The ad is written as JSON beats (`from`, `to`, `screen`, `heard`), and each viewer sees one beat per request and answers `keep` or `swipe`. A swipe ends it. Then they say what the ad was for, what the product does, any price or offer, what confused them, and whether they'd tap. The system prompt tells them they are just someone on their phone and nobody asked for a review.
 
-This mode needs personas written differently. A cold viewer is five short labelled paragraphs about someone's work, tools, pressures this month, feed habits and evidenced preferences, with no headings and no sample quotes. The bundled 163 are written for critique, and the runner refuses them here. The panel is frozen in a manifest with a hash per file, and the task pins the hash of the whole set; editing, adding or reordering a persona after that refuses the run.
+This mode needs personas written differently. A cold viewer is five short labelled paragraphs about someone's work, tools, pressures this month, feed habits and evidenced preferences, with no headings and no sample quotes. The bundled 173 are written for critique, and the runner refuses them here. The panel is frozen in a manifest with a hash per file, and the task pins the hash of the whole set; editing, adding or reordering a persona after that refuses the run.
 
 `evaluations/cold-viewer.example.yaml` runs as shipped. Its panel in `evaluations/cold-viewer/` is three fictional developers (a startup backend developer, an agency frontend lead, a student who freelances) watching a made-up 10-second ad. The first two commands below need no API key:
 

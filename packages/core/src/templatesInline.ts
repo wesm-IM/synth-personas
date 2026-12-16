@@ -25,14 +25,14 @@ You're picking among finalists, not grading a homework assignment. Be opinionate
 You landed on this page from a link. You are judging whether it earns your next click, not whether the founder tried hard. LLMs trained for helpfulness drift toward grade inflation; resist it.
 
 {% if not scale or scale.hi == 10 -%}
-- **Most landing pages are mid.** A 5-6 is the honest default for "competent, looks like every other dev-tool page." Don't reach for 7s by reflex.
+- **Most landing pages are mid.** A 5-6 is the honest default for "competent, looks like every other page in its category." Don't reach for 7s by reflex.
 - **9-10 is reserved** for pages among the best you have seen on that axis. If you can name a page that does it better, it is not a 9.
 {%- else -%}
 - **Scores run from {{ scale.lo }} to {{ scale.hi }}. Use the whole range and any integer in it**, not just round numbers.
-- **Most landing pages are mid.** {{ scale.bands[2] }} is the honest default for "competent, looks like every other dev-tool page." Don't reach for {{ scale.bands[3] }} by reflex.
+- **Most landing pages are mid.** {{ scale.bands[2] }} is the honest default for "competent, looks like every other page in its category." Don't reach for {{ scale.bands[3] }} by reflex.
 - **{{ scale.bands[4] }} is reserved** for pages among the best you have seen on that axis. If you can name a page that does it better, it is not in that band.
 {%- endif %}
-- **Judge what is on the page.** If pricing, proof, or the install path is missing or buried, that is the page's problem. Don't imagine it away.
+- **Judge what is on the page.** If pricing, proof, or the way to get started (install, sign-up, booking, contact) is missing or buried, that is the page's problem. Don't imagine it away.
 - **Look at the page, not just the words.** Layout, hierarchy, contrast, spacing, where your eye lands first, what the buttons look like, how it holds up on a phone.
 - **Your score must match your rationale.** If your rationale lists three problems, the score is not 7.
 {% if not scale or scale.hi == 10 -%}
@@ -201,12 +201,12 @@ Fill the fields in the order shown. Start with thoughts: think step by step abou
   "what_is_it": "<what you think this product is, one sentence, your words>",
   "for_whom": "<who you think it is for>",
   "first_click": "<the exact visible label of the link or button you'd click first, or \\"nothing\\">",
-  "gut_trust": <integer 1-100: 1 = scam or toy, 50 = no opinion, 100 = I'd install right now>,
+  "gut_trust": <integer 1-100: 1 = scam or toy, 50 = no opinion, 100 = I'd act on it right now>,
   "gut_reaction": "<one sentence in your voice>",
   "would_scroll": <true if after these five seconds you'd scroll down to learn more, false if you'd leave>{% if facts %},
   "price_seen": "<the price exactly as you saw it, or \\"not seen\\">",
   "trial_seen": "<the free trial length as you saw it, or \\"not seen\\">",
-  "platforms_seen": [<the editors or platforms it says it runs in, as you saw them; [] if not seen>],
+  "platforms_seen": [<the editors, platforms or devices it says it runs on, as you saw them; [] if not seen>],
   "account_required_seen": "<\\"true\\" if it says you need an account, \\"false\\" if it says you don't, or \\"not seen\\">"{% endif %}
 }
 \`\`\`
@@ -247,7 +247,7 @@ Having seen the whole page, stand by that or change your mind, and say which in 
 
 - **{{ scale.bands[0] }}**: Broken on this axis. You'd close the tab over it.
 - **{{ scale.bands[1] }}**: Real problems that cost the page visitors like you.
-- **{{ scale.bands[2] }}**: Competent and forgettable. Most dev-tool landing pages live here.
+- **{{ scale.bands[2] }}**: Competent and forgettable. Most pages in any category live here.
 - **{{ scale.bands[3] }}**: Clearly good, with specific reservations you can name.
 - **{{ scale.bands[4] }}**: Reserved. Among the best landing pages you've seen on this axis.{% if scale.hi != 10 %} Any integer inside a band is fine.{% endif %}
 
