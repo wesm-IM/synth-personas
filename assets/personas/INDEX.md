@@ -1,6 +1,6 @@
 # Persona Library — INDEX
 
-**163 personas** across 9 categories. Each lives at `assets/personas/<category>/<slug>.md` and conforms to `assets/personas/_TEMPLATE.md`. The exemplar (calibration bar) is `billionaires/elon-musk.md`.
+**173 personas** across 10 categories. Each lives at `assets/personas/<category>/<slug>.md` and conforms to `assets/personas/_TEMPLATE.md`. The exemplar (calibration bar) is `billionaires/elon-musk.md`.
 
 ## Counts by category
 
@@ -15,7 +15,8 @@
 | public_intellectuals | 7 |
 | scientists | 12 |
 | vcs | 58 |
-| **Total** | **163** |
+| web_panel | 10 |
+| **Total** | **173** |
 
 ## angels (20)
 
@@ -224,3 +225,18 @@
 | [`trae-stephens`](vcs/trae-stephens.md) | Trae Stephens | — | high | founders-fund, anduril-cofounder, defense-tech, national-security, christian |
 | [`tushar-jain`](vcs/tushar-jain.md) | Tushar Jain | — | medium | vc, crypto-native, multicoin, portfolio-construction, on-chain-securities |
 | [`vinod-khosla`](vcs/vinod-khosla.md) | Vinod Khosla | — | high | khosla-ventures, sun-microsystems-cofounder, hard-tech, moonshots, improbable-not-impossible |
+
+## web_panel (10)
+
+| slug | name | secondary categories | confidence | top tags |
+|---|---|---|---|---|
+| [`accessibility-auditor`](web_panel/accessibility-auditor.md) | Marcus Bell | — | medium | web_panel, accessibility, wcag, readability |
+| [`agency-frontend-lead`](web_panel/agency-frontend-lead.md) | Dana Okafor | — | medium | web_panel, frontend, craft, layout-bugs |
+| [`app-ux-lead`](web_panel/app-ux-lead.md) | Sofia Brandt | — | medium | web_panel, product-design, onboarding, app-ux |
+| [`brand-designer`](web_panel/brand-designer.md) | Ivy Chen | — | medium | web_panel, brand, visual-design, template-detection |
+| [`busy-first-time-customer`](web_panel/busy-first-time-customer.md) | Jordan Pierce | — | medium | web_panel, end-user, first-time-visitor, comparison-shopper, swap-per-project |
+| [`conversion-designer`](web_panel/conversion-designer.md) | Lena Ruiz | — | medium | web_panel, conversion, cro, landing-pages |
+| [`local-seo-specialist`](web_panel/local-seo-specialist.md) | Tom Whitaker | — | medium | web_panel, seo, local-search, site-structure |
+| [`one-thumb-phone-visitor`](web_panel/one-thumb-phone-visitor.md) | Gloria Hayes | — | medium | web_panel, mobile, end-user, low-patience |
+| [`qa-breaker`](web_panel/qa-breaker.md) | Raj Patel | — | medium | web_panel, qa, edge-cases, flows |
+| [`skeptical-business-owner`](web_panel/skeptical-business-owner.md) | Darryl Monroe | — | medium | web_panel, client, business-owner, roi |
